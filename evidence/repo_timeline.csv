@@ -1,0 +1,12 @@
+created,project,ref,author,state,merged_or_closed,title,url
+2020-09-26,thorchain/thornode,#631,heimdallthor,closed,2020-10-05,Re-schedule  outbound transactions,https://gitlab.com/thorchain/thornode/-/work_items/631
+2020-09-28,thorchain/thornode,!1238,heimdallthor,merged,2020-10-01,"Re-schedule  outbound transactions, scan mempool for outbound tx",https://gitlab.com/thorchain/thornode/-/merge_requests/1238
+2021-03-30,thorchain/thornode,#860,heimdallthor,closed,2021-04-19,[BUG] Mark Previous txout item as sent when it get rescheduled,https://gitlab.com/thorchain/thornode/-/work_items/860
+2026-04-14,thorchain/thornode,#2846,thorchain-admin,opened,,Late outbound observation from previously assigned vault is slashed after txout reassignment,https://gitlab.com/thorchain/thornode/-/work_items/2846
+2026-09-25,thorchain/thornode,!5128,ahdzib,merged,2026-09-30,"SOL durable-nonce outbounds — mimir-gated, default off",https://gitlab.com/thorchain/thornode/-/merge_requests/5128
+2026-09-27,thorchain/thornode,#3365,ahdzib,opened,,"BTC auto-halt at 27999003: false ""missing tx out"" slash after outbound reschedule to a new vault (double-pay risk on unhalt)",https://gitlab.com/thorchain/thornode/-/work_items/3365
+2026-09-30,thorchain/thornode,!5156,ahdzib,opened,,fix(utxo): recover outbounds invalidated before mining,https://gitlab.com/thorchain/thornode/-/merge_requests/5156
+2026-11-27,thorchain/thornode,!5428,zlyzol,merged,2026-12-16,fix(bifrost): enforce signer-cache ownership,https://gitlab.com/thorchain/thornode/-/merge_requests/5428
+2026-12-18,mayachain/mayanode,!934,Bitol,opened,,"[v1.135.6] fix: keep outbounds on their vault, canonical destinations, signer re-checks and incident migration - mainnet #check-lint-warning",https://gitlab.com/mayachain/mayanode/-/merge_requests/934
+2026-12-18,thorchain/thornode,!5505,zlyzol,opened,,fix(utxo): safe outbound recovery follow-up,https://gitlab.com/thorchain/thornode/-/merge_requests/5505
+2026-12-19,mayachain/mayanode,!935,Bitol,opened,,"[v1.135.6] fix: keep outbounds on their vault, canonical destinations, signer re-checks and incident migration #check-lint-warning",https://gitlab.com/mayachain/mayanode/-/merge_requests/935

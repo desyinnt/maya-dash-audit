@@ -1,0 +1,204 @@
+==============================================================================
+01  MAYAChain DASH status snapshot
+==============================================================================
+version: {'current': '1.135.4', 'next': '1.135.4', 'querier': '1.135.4'}
+DASH-related and global mimir: {'CONFMULTIPLIERBASISPOINTS-DASH': 500000, 'DASHINSTANTSENDMINFEERATESATPERKVBYTE': 1000, 'HALTCHURNING': 1, 'HALTDASHCHAIN': 19771928, 'HALTDASHTRADING': 1, 'HALTSIGNING': 0, 'HALTSIGNINGDASH': 1, 'HALTTRADING': 0, 'MAXCONFIRMATIONS-DASH': 15, 'MAXOUTBOUNDATTEMPTS': 0, 'OSTBPS-DASH-DASH': 50, 'SOLVENCYHALTDASHCHAIN': 0, 'STOPFUNDYGGDRASIL': 19771928, 'STOPSOLVENCYCHECKDASH': 0}
+DASH inbound: [{'chain': 'DASH', 'address': 'XoMukgFZVf2TnBvhhgWWg1eJJUdfHLWEpC', 'halted': True, 'chain_trading_paused': True, 'gas_rate': '12', 'gas_rate_units': 'satsperbyte', 'outbound_fee': '3096'}]
+  vault …rgju0n3tcm ActiveVault DASH 1215.30491657
+  vault …shjsm28zt8 ActiveVault DASH 279.28856813
+  vault …gw7sks62ev ActiveVault DASH 123.04593358
+prices: {'maya_pool_DASH': {'assetPriceUSD': 37.72644340680676, 'status': 'suspended'}, 'coingecko_dash_usd': 29.3}
+  wrote evidence/maya_status.json
+
+==============================================================================
+02  DASH vault payouts paid more than once
+==============================================================================
+vault transactions: 712 (Insight totalItems 712)
+range: 2026-11-15 00:15:59 .. 2026-12-18 15:48:49 UTC
+vault spends by memo type: {'OUT': 198, 'CONSOLIDATE': 19, 'REFUND': 34}
+distinct orders paid: 230; paid more than once: 1
+  inbound AACCBA1D3A6F23A524135004447C8E55CCC64988369123D2DA8978B67786F745
+    2026-12-18 15:48:49 block 2590848 vault …shjsm28zt8 a8e0f3fb0be57d3ed19204cae96c0aab46655de1211e0d4d4cfa62f7a1021001 [('XqnEDWLuCvJkUkgXdKq7neCF2dBLErXMJv', 162.23068897)]
+    2026-12-18 15:48:49 block 2590848 vault …rgju0n3tcm 6ab3071d85f46fec68d9cfb6514c92b7cf0ec3517be1d1e421dbd301f1db2aa3 [('XqnEDWLuCvJkUkgXdKq7neCF2dBLErXMJv', 162.23068897)]
+    2026-12-18 15:48:49 block 2590848 vault …gw7sks62ev 6654d37fcca0e9309c7adf359bdfa584092abe1bec3bc69e936e24571c638efd [('XqnEDWLuCvJkUkgXdKq7neCF2dBLErXMJv', 162.23068897)]
+  wrote evidence/dash_vault_payouts.csv (251 rows)
+exploiting address: 27 deposits = 846.35414925 DASH; 29 refunds = 1170.81469136 DASH; excess 324.46054211 DASH
+  wrote evidence/dash_exploiter_deposits_refunds.csv (29 rows)
+  wrote evidence/dash_duplicates.json
+
+==============================================================================
+03  MAYAChain events for the DASH refund of AACCBA1D3A6F…
+==============================================================================
+
+height 19771267  2026-12-18T14:45:53.223493057Z
+  scheduled_outbound -> vault …shjsm28zt8 16223068897 DASH.DASH memo REFUND:AACCBA1D3A6F23A52…
+  refund reason: memo can't be empty
+
+height 19771573  2026-12-18T15:15:18.917882176Z
+  scheduled_outbound -> vault …gw7sks62ev 16223068897 DASH.DASH memo REFUND:AACCBA1D3A6F23A52…
+
+height 19771873  2026-12-18T15:44:02.435019047Z
+  scheduled_outbound -> vault …rgju0n3tcm 16223068897 DASH.DASH memo REFUND:AACCBA1D3A6F23A52…
+
+height 19771928  2026-12-18T15:49:18.702322739Z
+  outbound  id A8E0F3FB0BE57D3E… from XoMukgFZVf2TnBvhhgWWg1eJJUdfHLWEpC 16223068897 DASH.DASH 
+  security  id A8E0F3FB0BE57D3E… from XoMukgFZVf2TnBvhhgWWg1eJJUdfHLWEpC 16223068897 DASH.DASH missing tx out in=AACCBA1D3A6F23A5241350
+  set_mimir {'key': 'STOPFUNDYGGDRASIL', 'value': '19771928'}
+  set_mimir {'key': 'HALTDASHCHAIN', 'value': '19771928'}
+  slash     {'pool': 'DASH.DASH', 'DASH.DASH': '-16223068897', 'MAYA.CACAO': '0'}
+  outbound  id 6654D37FCCA0E930… from XoZKk1h2REdnyzaRaVp8qN9TqTTgruez7f 16223068897 DASH.DASH 
+  security  id 6654D37FCCA0E930… from XoZKk1h2REdnyzaRaVp8qN9TqTTgruez7f 16223068897 DASH.DASH missing tx out in=AACCBA1D3A6F23A5241350
+  set_mimir {'key': 'STOPFUNDYGGDRASIL', 'value': '19771928'}
+  set_mimir {'key': 'HALTDASHCHAIN', 'value': '19771928'}
+  slash     {'pool': 'DASH.DASH', 'DASH.DASH': '-16223068897', 'MAYA.CACAO': '0'}
+  outbound  id 6AB3071D85F46FEC… from XpQNXh3LriWwPiVUKnJzE9HdXTQdoHCApH 16223068897 DASH.DASH 
+  slash_liquidity: 90 non-zero events across 36 bond addresses (pools: {'ETH.ETH': 15, 'THOR.RUNE': 25, 'BTC.BTC': 30, 'DASH.DASH': 2, 'ZEC.ZEC': 5, 'ETH.USDC-0XA0B86991C6218B36C1D19D4A2E9EB0CE3606EB48': 1, 'ARB.ETH': 2, 'MAYA.CACAO': 10})
+
+/mayachain/tx/details: 1 planned action(s), 3 out_txs
+  wrote evidence/maya_reschedule_events.json
+
+==============================================================================
+04  DASH block stuffing on 2026-12-18
+==============================================================================
+blocks on 2026-12-18 (UTC): 544; median size before the attack 9 KB, max 76 KB; limit 2 MB
+  2590775 2026-12-18 12:20:58 txs     3       1 KB 
+  2590776 2026-12-18 12:26:38 txs    55      36 KB 
+  2590777 2026-12-18 12:28:09 txs    18      14 KB 
+  2590778 2026-12-18 12:33:38 txs    71      53 KB #
+  2590779 2026-12-18 12:38:11 txs    34      33 KB 
+  2590780 2026-12-18 12:40:23 txs    19      12 KB 
+  2590781 2026-12-18 12:43:24 txs    29      61 KB #
+  2590782 2026-12-18 12:44:54 txs    27     378 KB #######
+  2590783 2026-12-18 12:45:47 txs    18      16 KB 
+  2590784 2026-12-18 12:48:36 txs    24      35 KB 
+  2590785 2026-12-18 12:49:55 txs    46     564 KB ###########
+  2590786 2026-12-18 12:53:13 txs   114    1998 KB #######################################
+  2590787 2026-12-18 12:54:06 txs   115    1862 KB #####################################
+  2590788 2026-12-18 12:58:57 txs   109    1998 KB #######################################
+  2590789 2026-12-18 12:59:32 txs    97    1992 KB #######################################
+  2590790 2026-12-18 13:00:16 txs   112    1998 KB #######################################
+  2590791 2026-12-18 13:00:46 txs    23     293 KB #####
+  2590792 2026-12-18 13:01:47 txs    63    1148 KB ######################
+  2590793 2026-12-18 13:02:13 txs    30     435 KB ########
+  2590794 2026-12-18 13:10:17 txs   111    1998 KB #######################################
+  2590795 2026-12-18 13:12:03 txs   108    1998 KB #######################################
+  2590796 2026-12-18 13:13:56 txs   121    1998 KB #######################################
+  2590797 2026-12-18 13:15:06 txs    97    1992 KB #######################################
+  2590798 2026-12-18 13:15:16 txs    94    1995 KB #######################################
+  2590799 2026-12-18 13:17:18 txs   110    1998 KB #######################################
+  2590800 2026-12-18 13:28:57 txs   211    1998 KB #######################################
+  2590801 2026-12-18 13:30:37 txs   216    1998 KB #######################################
+  2590802 2026-12-18 13:32:27 txs   272    1998 KB #######################################
+  2590803 2026-12-18 13:38:12 txs   306    1998 KB #######################################
+  2590804 2026-12-18 13:48:36 txs   338    1998 KB #######################################
+  2590805 2026-12-18 13:52:15 txs   302    1998 KB #######################################
+  2590806 2026-12-18 13:53:50 txs   121    1998 KB #######################################
+  2590807 2026-12-18 13:55:51 txs   124    1998 KB #######################################
+  2590808 2026-12-18 13:58:41 txs   106    1998 KB #######################################
+  2590809 2026-12-18 13:58:47 txs   107    1998 KB #######################################
+  2590810 2026-12-18 13:59:20 txs   106    1998 KB #######################################
+  2590811 2026-12-18 14:00:43 txs   114    1997 KB #######################################
+  2590812 2026-12-18 14:01:45 txs   107    1997 KB #######################################
+  2590813 2026-12-18 14:12:16 txs   163    1998 KB #######################################
+  2590814 2026-12-18 14:13:24 txs   141     594 KB ###########
+  2590815 2026-12-18 14:14:20 txs   100    1246 KB ########################
+  2590816 2026-12-18 14:19:05 txs   117    1998 KB #######################################
+  2590817 2026-12-18 14:22:17 txs   152    1998 KB #######################################
+  2590818 2026-12-18 14:23:50 txs   119    1998 KB #######################################
+  2590819 2026-12-18 14:24:03 txs   186     998 KB ###################
+  2590820 2026-12-18 14:24:50 txs   102    1038 KB ####################
+  2590821 2026-12-18 14:24:55 txs     7     117 KB ##
+  2590822 2026-12-18 14:27:49 txs   163    1977 KB #######################################
+  2590823 2026-12-18 14:28:52 txs    33     371 KB #######
+  2590824 2026-12-18 14:33:46 txs    99    1998 KB #######################################
+  2590825 2026-12-18 14:37:03 txs   104    1998 KB #######################################
+  2590826 2026-12-18 14:45:34 txs   144    1998 KB #######################################
+  2590827 2026-12-18 14:46:10 txs   100    1998 KB #######################################
+  2590828 2026-12-18 15:00:23 txs   222    1998 KB #######################################
+  2590829 2026-12-18 15:04:15 txs   123    1998 KB #######################################
+  2590830 2026-12-18 15:06:30 txs   141    1998 KB #######################################
+  2590831 2026-12-18 15:07:30 txs   112    1998 KB #######################################
+  2590832 2026-12-18 15:07:32 txs   123    1998 KB #######################################
+  2590833 2026-12-18 15:08:31 txs   119    1998 KB #######################################
+  2590834 2026-12-18 15:10:58 txs   121    1998 KB #######################################
+  2590835 2026-12-18 15:14:09 txs   134    1998 KB #######################################
+  2590836 2026-12-18 15:16:01 txs   117    1998 KB #######################################
+  2590837 2026-12-18 15:16:16 txs   127    1998 KB #######################################
+  2590838 2026-12-18 15:19:52 txs   104    1998 KB #######################################
+  2590839 2026-12-18 15:23:39 txs   110    1998 KB #######################################
+  2590840 2026-12-18 15:32:14 txs   191    1998 KB #######################################
+  2590841 2026-12-18 15:32:20 txs   120    1998 KB #######################################
+  2590842 2026-12-18 15:35:29 txs   122    1989 KB #######################################
+  2590843 2026-12-18 15:36:38 txs   132    1998 KB #######################################
+  2590844 2026-12-18 15:37:16 txs    93    1989 KB #######################################
+  2590845 2026-12-18 15:38:58 txs   108    1998 KB #######################################
+  2590846 2026-12-18 15:46:50 txs   176    1998 KB #######################################
+  2590847 2026-12-18 15:47:03 txs   132    1998 KB #######################################
+  2590848 2026-12-18 15:48:49 txs  1064    1846 KB ####################################
+  2590849 2026-12-18 15:50:06 txs    28      32 KB 
+  2590850 2026-12-18 15:53:06 txs    60      45 KB 
+  2590851 2026-12-18 15:53:15 txs     4       1 KB 
+  2590852 2026-12-18 15:54:58 txs    25      20 KB 
+longest run of full blocks: 24 (2590824..2590847, 2026-12-18 14:33:46 .. 2026-12-18 15:47:03 UTC)
+  wrote evidence/dash_blocks_2026-12-18.csv (78 rows)
+
+stuffing address XhxZLdMnZPwT5x5jjENJ9iVSf6nYWNXfKN
+  transactions: 5185 (519 pages; sampled 10 pages)
+  activity in sample: 2026-12-18 12:43:24 .. 2026-12-18 15:50:06 UTC
+  external funding seen: [('2026-12-18 12:43:24', '337a9ea04e276c3ea42aea682fd30540edbc44de77327e0f06319612167d3b69', ['XqnEDWLuCvJkUkgXdKq7neCF2dBLErXMJv'], 15.0)]
+  outputs to other addresses in sample: 0
+  common shapes (inputs, outputs): [((1, 240), 47), ((240, 1), 32), ((250, 250), 8), ((4, 240), 3)]
+  fee rate of its transactions: median 10.00 duffs/byte
+  remaining: 15352 UTXOs = 0.69523450 DASH; consumed (funded - remaining) = 14.30476550 DASH
+  only funder is the exploiting address: True
+
+MAYAChain DASH payouts on 2026-12-18: 30; fee rate median 7.11 duffs/byte (min 3.31, max 7.38)
+  wrote evidence/dash_fee_rates.csv (30 rows)
+  wrote evidence/dash_block_stuffing.json
+
+==============================================================================
+05  DASH fund flows of XqnEDWLuCvJkUkgXdKq7neCF2dBLErXMJv
+==============================================================================
+transactions: 61 (Insight count 61), balance 0.09201796 DASH
+{'from_external': 177.2380908, 'to_external': 501.6, 'to_vault': 846.35414925, 'from_vault': 1170.81469136} fees 0.00661495 reconciled balance 0.09201796
+external funding:
+  2026-12-18 12:38:11 6ebb553e42913cbb9cb111235188b7aef7209210caf1fedfb4572fea135737d8 from ['Xya6xXcH1ovznUoQrQnVwN6BGGLeaPoykE'] 177.2380908 DASH
+external outputs (grouped per tx and recipient):
+  2026-12-18 12:43:24 337a9ea04e276c3ea42aea682fd30540edbc44de77327e0f06319612167d3b69 -> XhxZLdMnZPwT5x5jjENJ9iVSf6nYWNXfKN 15.00000000 DASH
+  2026-12-18 15:58:34 de23ddfc6cb78ad96684ac9de0e9670b0c5ecb8644cf0c20b8f47f8ceb25f7be -> XoHD1WJgfZB27VJ9668svZXnw7rLX7dizh 200.00000000 DASH
+  2026-12-18 16:06:23 090036969534620d48233b0d01be8431dbb5ad731c01f7330b13d8df5373110f -> XbqYBziHsXKLHSzc1p6C721gHSL3LH5EEE 268.60000000 DASH
+  2026-12-18 16:13:20 5348a9523acbc1ec535b5ac2595b521e4a08471ad3b554d70b93e969df7e3bab -> XwrJQVuh4urLe48ja34wgTo7cgwNGWdxnN 18.00000000 DASH
+
+XoHD1WJgfZB27VJ9668svZXnw7rLX7dizh: balance 0, txs 2
+  spent 2026-12-18 21:39:05 in 5cb54419af1243e7e6b6927042abdecbe1aad4e7ea7cb463af6e752afe3ee1af (13 inputs) -> [(['Xya6xXcH1ovznUoQrQnVwN6BGGLeaPoykE'], '702.07797365')]
+
+XbqYBziHsXKLHSzc1p6C721gHSL3LH5EEE: balance 0, txs 2
+  spent 2026-12-18 21:39:05 in 5cb54419af1243e7e6b6927042abdecbe1aad4e7ea7cb463af6e752afe3ee1af (13 inputs) -> [(['Xya6xXcH1ovznUoQrQnVwN6BGGLeaPoykE'], '702.07797365')]
+
+XwrJQVuh4urLe48ja34wgTo7cgwNGWdxnN: balance 0, txs 2
+  spent 2026-12-18 21:39:05 in 5cb54419af1243e7e6b6927042abdecbe1aad4e7ea7cb463af6e752afe3ee1af (13 inputs) -> [(['Xya6xXcH1ovznUoQrQnVwN6BGGLeaPoykE'], '702.07797365')]
+
+sweep 5cb54419af1243e7e6b6927042abdecbe1aad4e7ea7cb463af6e752afe3ee1af: 13 inputs from 13 addresses -> [(['Xya6xXcH1ovznUoQrQnVwN6BGGLeaPoykE'], '702.07797365')]
+
+Xya6xXcH1ovznUoQrQnVwN6BGGLeaPoykE: 820 txs, total received 271116.4567513 DASH; recent tx shapes (inputs, outputs): [((1, 2), 8), ((2, 2), 1), ((13, 1), 1)]
+
+net sent to the platform (deposits - withdrawal): 309.36190920 DASH
+sent to the stuffing address: 15.00000000 DASH
+  wrote evidence/dash_fund_flows.json
+
+==============================================================================
+06  Public issue / merge request timeline
+==============================================================================
+  2020-09-26  thorchain/thornode   #631   closed  2020-10-05 heimdallthor     Re-schedule  outbound transactions
+  2020-09-28  thorchain/thornode   !1238  merged  2020-10-01 heimdallthor     Re-schedule  outbound transactions, scan mempool for outbound tx
+  2021-03-30  thorchain/thornode   #860   closed  2021-04-19 heimdallthor     [BUG] Mark Previous txout item as sent when it get rescheduled
+  2026-04-14  thorchain/thornode   #2846  opened             thorchain-admin  Late outbound observation from previously assigned vault is slashed after txout 
+  2026-09-25  thorchain/thornode   !5128  merged  2026-09-30 ahdzib           SOL durable-nonce outbounds — mimir-gated, default off
+  2026-09-27  thorchain/thornode   #3365  opened             ahdzib           BTC auto-halt at 27999003: false "missing tx out" slash after outbound reschedul
+  2026-09-30  thorchain/thornode   !5156  opened             ahdzib           fix(utxo): recover outbounds invalidated before mining
+  2026-11-27  thorchain/thornode   !5428  merged  2026-12-16 zlyzol           fix(bifrost): enforce signer-cache ownership
+  2026-12-18  mayachain/mayanode   !934   opened             Bitol            [v1.135.6] fix: keep outbounds on their vault, canonical destinations, signer re
+  2026-12-18  thorchain/thornode   !5505  opened             zlyzol           fix(utxo): safe outbound recovery follow-up
+  2026-12-19  mayachain/mayanode   !935   opened             Bitol            [v1.135.6] fix: keep outbounds on their vault, canonical destinations, signer re
+  wrote evidence/repo_timeline.csv (11 rows)
+

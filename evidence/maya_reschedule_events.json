@@ -1,0 +1,197 @@
+{
+  "heights": {
+    "19771267": {
+      "events": [
+        {
+          "coins": "3096 DASH.DASH",
+          "pool_deduct": "122636858",
+          "tx_id": "AACCBA1D3A6F23A524135004447C8E55CCC64988369123D2DA8978B67786F745",
+          "type": "fee"
+        },
+        {
+          "chain": "DASH",
+          "coin_amount": "16223068897",
+          "coin_asset": "DASH.DASH",
+          "coin_decimals": "0",
+          "gas_rate": "12",
+          "in_hash": "AACCBA1D3A6F23A524135004447C8E55CCC64988369123D2DA8978B67786F745",
+          "max_gas_amount_0": "5412",
+          "max_gas_asset_0": "DASH.DASH",
+          "max_gas_decimals_0": "8",
+          "memo": "REFUND:AACCBA1D3A6F23A524135004447C8E55CCC64988369123D2DA8978B67786F745",
+          "module_name": "",
+          "out_hash": "",
+          "to_address": "XqnEDWLuCvJkUkgXdKq7neCF2dBLErXMJv",
+          "type": "scheduled_outbound",
+          "vault_pub_key": "mayapub1addwnpepqg23aru50fek4rkyxzh6dnxesw2fl4jjl3vuz3r6ytqffrv79shjsm28zt8"
+        },
+        {
+          "chain": "DASH",
+          "code": "105",
+          "coin": "16223071993 DASH.DASH",
+          "from": "XqnEDWLuCvJkUkgXdKq7neCF2dBLErXMJv",
+          "id": "AACCBA1D3A6F23A524135004447C8E55CCC64988369123D2DA8978B67786F745",
+          "memo": "",
+          "reason": "memo can't be empty",
+          "to": "XoMukgFZVf2TnBvhhgWWg1eJJUdfHLWEpC",
+          "type": "refund"
+        }
+      ],
+      "slash_liquidity_bond_addresses": 0,
+      "slash_liquidity_nonzero": 0,
+      "slash_liquidity_total": 0,
+      "time": "2026-12-18T14:45:53.223493057Z"
+    },
+    "19771573": {
+      "events": [
+        {
+          "chain": "DASH",
+          "coin_amount": "16223068897",
+          "coin_asset": "DASH.DASH",
+          "coin_decimals": "0",
+          "gas_rate": "12",
+          "in_hash": "AACCBA1D3A6F23A524135004447C8E55CCC64988369123D2DA8978B67786F745",
+          "max_gas_amount_0": "5412",
+          "max_gas_asset_0": "DASH.DASH",
+          "max_gas_decimals_0": "8",
+          "memo": "REFUND:AACCBA1D3A6F23A524135004447C8E55CCC64988369123D2DA8978B67786F745",
+          "module_name": "",
+          "out_hash": "",
+          "to_address": "XqnEDWLuCvJkUkgXdKq7neCF2dBLErXMJv",
+          "type": "scheduled_outbound",
+          "vault_pub_key": "mayapub1addwnpepqwfr3pv4lta4p9vk8v9348tqzlxxt0fvdfm3lupgfp8wl7n6zgw7sks62ev"
+        }
+      ],
+      "slash_liquidity_bond_addresses": 0,
+      "slash_liquidity_nonzero": 0,
+      "slash_liquidity_total": 0,
+      "time": "2026-12-18T15:15:18.917882176Z"
+    },
+    "19771873": {
+      "events": [
+        {
+          "chain": "DASH",
+          "coin_amount": "16223068897",
+          "coin_asset": "DASH.DASH",
+          "coin_decimals": "0",
+          "gas_rate": "12",
+          "in_hash": "AACCBA1D3A6F23A524135004447C8E55CCC64988369123D2DA8978B67786F745",
+          "max_gas_amount_0": "5412",
+          "max_gas_asset_0": "DASH.DASH",
+          "max_gas_decimals_0": "8",
+          "memo": "REFUND:AACCBA1D3A6F23A524135004447C8E55CCC64988369123D2DA8978B67786F745",
+          "module_name": "",
+          "out_hash": "",
+          "to_address": "XqnEDWLuCvJkUkgXdKq7neCF2dBLErXMJv",
+          "type": "scheduled_outbound",
+          "vault_pub_key": "mayapub1addwnpepqtlu5fw4kfy263rvhlxe8gjfqtgymjd0avtscrekcdfyarh8qrgju0n3tcm"
+        }
+      ],
+      "slash_liquidity_bond_addresses": 0,
+      "slash_liquidity_nonzero": 0,
+      "slash_liquidity_total": 0,
+      "time": "2026-12-18T15:44:02.435019047Z"
+    },
+    "19771928": {
+      "events": [
+        {
+          "chain": "DASH",
+          "coin": "16223068897 DASH.DASH",
+          "from": "XoMukgFZVf2TnBvhhgWWg1eJJUdfHLWEpC",
+          "id": "A8E0F3FB0BE57D3ED19204CAE96C0AAB46655DE1211E0D4D4CFA62F7A1021001",
+          "in_tx_id": "AACCBA1D3A6F23A524135004447C8E55CCC64988369123D2DA8978B67786F745",
+          "memo": "REFUND:AACCBA1D3A6F23A524135004447C8E55CCC64988369123D2DA8978B67786F745",
+          "to": "XqnEDWLuCvJkUkgXdKq7neCF2dBLErXMJv",
+          "type": "outbound"
+        },
+        {
+          "chain": "DASH",
+          "coin": "16223068897 DASH.DASH",
+          "from": "XoMukgFZVf2TnBvhhgWWg1eJJUdfHLWEpC",
+          "id": "A8E0F3FB0BE57D3ED19204CAE96C0AAB46655DE1211E0D4D4CFA62F7A1021001",
+          "memo": "REFUND:AACCBA1D3A6F23A524135004447C8E55CCC64988369123D2DA8978B67786F745",
+          "msg": "missing tx out in=AACCBA1D3A6F23A524135004447C8E55CCC64988369123D2DA8978B67786F745",
+          "to": "XqnEDWLuCvJkUkgXdKq7neCF2dBLErXMJv",
+          "type": "security"
+        },
+        {
+          "key": "STOPFUNDYGGDRASIL",
+          "type": "set_mimir",
+          "value": "19771928"
+        },
+        {
+          "key": "HALTDASHCHAIN",
+          "type": "set_mimir",
+          "value": "19771928"
+        },
+        {
+          "DASH.DASH": "-16223068897",
+          "MAYA.CACAO": "0",
+          "pool": "DASH.DASH",
+          "type": "slash"
+        },
+        {
+          "chain": "DASH",
+          "coin": "16223068897 DASH.DASH",
+          "from": "XoZKk1h2REdnyzaRaVp8qN9TqTTgruez7f",
+          "id": "6654D37FCCA0E9309C7ADF359BDFA584092ABE1BEC3BC69E936E24571C638EFD",
+          "in_tx_id": "AACCBA1D3A6F23A524135004447C8E55CCC64988369123D2DA8978B67786F745",
+          "memo": "REFUND:AACCBA1D3A6F23A524135004447C8E55CCC64988369123D2DA8978B67786F745",
+          "to": "XqnEDWLuCvJkUkgXdKq7neCF2dBLErXMJv",
+          "type": "outbound"
+        },
+        {
+          "chain": "DASH",
+          "coin": "16223068897 DASH.DASH",
+          "from": "XoZKk1h2REdnyzaRaVp8qN9TqTTgruez7f",
+          "id": "6654D37FCCA0E9309C7ADF359BDFA584092ABE1BEC3BC69E936E24571C638EFD",
+          "memo": "REFUND:AACCBA1D3A6F23A524135004447C8E55CCC64988369123D2DA8978B67786F745",
+          "msg": "missing tx out in=AACCBA1D3A6F23A524135004447C8E55CCC64988369123D2DA8978B67786F745",
+          "to": "XqnEDWLuCvJkUkgXdKq7neCF2dBLErXMJv",
+          "type": "security"
+        },
+        {
+          "key": "STOPFUNDYGGDRASIL",
+          "type": "set_mimir",
+          "value": "19771928"
+        },
+        {
+          "key": "HALTDASHCHAIN",
+          "type": "set_mimir",
+          "value": "19771928"
+        },
+        {
+          "DASH.DASH": "-16223068897",
+          "MAYA.CACAO": "0",
+          "pool": "DASH.DASH",
+          "type": "slash"
+        },
+        {
+          "chain": "DASH",
+          "coin": "16223068897 DASH.DASH",
+          "from": "XpQNXh3LriWwPiVUKnJzE9HdXTQdoHCApH",
+          "id": "6AB3071D85F46FEC68D9CFB6514C92B7CF0EC3517BE1D1E421DBD301F1DB2AA3",
+          "in_tx_id": "AACCBA1D3A6F23A524135004447C8E55CCC64988369123D2DA8978B67786F745",
+          "memo": "REFUND:AACCBA1D3A6F23A524135004447C8E55CCC64988369123D2DA8978B67786F745",
+          "to": "XqnEDWLuCvJkUkgXdKq7neCF2dBLErXMJv",
+          "type": "outbound"
+        }
+      ],
+      "slash_liquidity_bond_addresses": 36,
+      "slash_liquidity_nonzero": 90,
+      "slash_liquidity_total": 108,
+      "time": "2026-12-18T15:49:18.702322739Z"
+    }
+  },
+  "inbound": "AACCBA1D3A6F23A524135004447C8E55CCC64988369123D2DA8978B67786F745",
+  "tx_details": {
+    "finalised_height": 19771267,
+    "out_txs": [
+      "A8E0F3FB0BE57D3ED19204CAE96C0AAB46655DE1211E0D4D4CFA62F7A1021001",
+      "6654D37FCCA0E9309C7ADF359BDFA584092ABE1BEC3BC69E936E24571C638EFD",
+      "6AB3071D85F46FEC68D9CFB6514C92B7CF0EC3517BE1D1E421DBD301F1DB2AA3"
+    ],
+    "outbound_height": 19771273,
+    "planned_actions": 1
+  }
+}

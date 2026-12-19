@@ -1,0 +1,59 @@
+{
+  "asgard_dash": [
+    {
+      "DASH.DASH": "121530491657",
+      "status": "ActiveVault",
+      "vault": "rgju0n3tcm"
+    },
+    {
+      "DASH.DASH": "27928856813",
+      "status": "ActiveVault",
+      "vault": "shjsm28zt8"
+    },
+    {
+      "DASH.DASH": "12304593358",
+      "status": "ActiveVault",
+      "vault": "gw7sks62ev"
+    }
+  ],
+  "dash_inbound": [
+    {
+      "address": "XoMukgFZVf2TnBvhhgWWg1eJJUdfHLWEpC",
+      "chain": "DASH",
+      "chain_trading_paused": true,
+      "gas_rate": "12",
+      "gas_rate_units": "satsperbyte",
+      "halted": true,
+      "outbound_fee": "3096"
+    }
+  ],
+  "mimir": {
+    "CONFMULTIPLIERBASISPOINTS-DASH": 500000,
+    "DASHINSTANTSENDMINFEERATESATPERKVBYTE": 1000,
+    "HALTCHURNING": 1,
+    "HALTDASHCHAIN": 19771928,
+    "HALTDASHTRADING": 1,
+    "HALTSIGNING": 0,
+    "HALTSIGNINGDASH": 1,
+    "HALTTRADING": 0,
+    "MAXCONFIRMATIONS-DASH": 15,
+    "MAXOUTBOUNDATTEMPTS": 0,
+    "OSTBPS-DASH-DASH": 50,
+    "SOLVENCYHALTDASHCHAIN": 0,
+    "STOPFUNDYGGDRASIL": 19771928,
+    "STOPSOLVENCYCHECKDASH": 0
+  },
+  "prices": {
+    "coingecko_dash_usd": 29.3,
+    "maya_pool_DASH": {
+      "assetPriceUSD": 37.72644340680676,
+      "status": "suspended"
+    }
+  },
+  "queried_at_utc": "2026-12-19 06:08:53",
+  "version": {
+    "current": "1.135.4",
+    "next": "1.135.4",
+    "querier": "1.135.4"
+  }
+}

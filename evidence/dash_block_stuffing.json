@@ -1,0 +1,43 @@
+{
+  "longest_full_run": {
+    "blocks": 24,
+    "from": 2590824,
+    "from_utc": "2026-12-18 14:33:46",
+    "to": 2590847,
+    "to_utc": "2026-12-18 15:47:03"
+  },
+  "maya_payout_fee_rate_median": 7.11400651465798,
+  "median_block_bytes_before": 9434,
+  "stuffer": {
+    "address": "XhxZLdMnZPwT5x5jjENJ9iVSf6nYWNXfKN",
+    "consumed_sat": 1430476550,
+    "external_funding": [
+      [
+        "2026-12-18 12:43:24",
+        "337a9ea04e276c3ea42aea682fd30540edbc44de77327e0f06319612167d3b69",
+        [
+          "XqnEDWLuCvJkUkgXdKq7neCF2dBLErXMJv"
+        ],
+        1500000000
+      ]
+    ],
+    "median_fee_rate_duffs_per_byte": 10.002404713237947,
+    "outputs_to_others_in_sample": 0,
+    "pages": 519,
+    "remaining_sat": 69523450,
+    "remaining_utxos": 15352,
+    "sampled_pages": [
+      0,
+      1,
+      50,
+      100,
+      200,
+      300,
+      400,
+      500,
+      517,
+      518
+    ],
+    "tx_count": 5185
+  }
+}

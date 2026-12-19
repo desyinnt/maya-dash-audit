@@ -1,0 +1,94 @@
+{
+  "address": "XqnEDWLuCvJkUkgXdKq7neCF2dBLErXMJv",
+  "categories_sat": {
+    "from_external": 17723809080,
+    "from_vault": 117081469136,
+    "to_external": 50160000000,
+    "to_vault": 84635414925
+  },
+  "deposit_addresses": {
+    "XbqYBziHsXKLHSzc1p6C721gHSL3LH5EEE": {
+      "balance": 0,
+      "spent_by": [
+        "5cb54419af1243e7e6b6927042abdecbe1aad4e7ea7cb463af6e752afe3ee1af"
+      ],
+      "tx_count": 2
+    },
+    "XoHD1WJgfZB27VJ9668svZXnw7rLX7dizh": {
+      "balance": 0,
+      "spent_by": [
+        "5cb54419af1243e7e6b6927042abdecbe1aad4e7ea7cb463af6e752afe3ee1af"
+      ],
+      "tx_count": 2
+    },
+    "XwrJQVuh4urLe48ja34wgTo7cgwNGWdxnN": {
+      "balance": 0,
+      "spent_by": [
+        "5cb54419af1243e7e6b6927042abdecbe1aad4e7ea7cb463af6e752afe3ee1af"
+      ],
+      "tx_count": 2
+    }
+  },
+  "external_funding": [
+    [
+      "2026-12-18 12:38:11",
+      "6ebb553e42913cbb9cb111235188b7aef7209210caf1fedfb4572fea135737d8",
+      [
+        "Xya6xXcH1ovznUoQrQnVwN6BGGLeaPoykE"
+      ],
+      17723809080
+    ]
+  ],
+  "external_outputs": [
+    [
+      "2026-12-18 12:43:24",
+      "337a9ea04e276c3ea42aea682fd30540edbc44de77327e0f06319612167d3b69",
+      "XhxZLdMnZPwT5x5jjENJ9iVSf6nYWNXfKN",
+      1500000000
+    ],
+    [
+      "2026-12-18 15:58:34",
+      "de23ddfc6cb78ad96684ac9de0e9670b0c5ecb8644cf0c20b8f47f8ceb25f7be",
+      "XoHD1WJgfZB27VJ9668svZXnw7rLX7dizh",
+      20000000000
+    ],
+    [
+      "2026-12-18 16:06:23",
+      "090036969534620d48233b0d01be8431dbb5ad731c01f7330b13d8df5373110f",
+      "XbqYBziHsXKLHSzc1p6C721gHSL3LH5EEE",
+      26860000000
+    ],
+    [
+      "2026-12-18 16:13:20",
+      "5348a9523acbc1ec535b5ac2595b521e4a08471ad3b554d70b93e969df7e3bab",
+      "XwrJQVuh4urLe48ja34wgTo7cgwNGWdxnN",
+      1800000000
+    ]
+  ],
+  "fees_sat": 661495,
+  "net_to_platform_sat": 30936190920,
+  "platform_hot_wallet": {
+    "address": "Xya6xXcH1ovznUoQrQnVwN6BGGLeaPoykE",
+    "total_received": 271116.4567513,
+    "tx_count": 820
+  },
+  "reconciled_balance_sat": 9201796,
+  "sweeps": [
+    {
+      "block": 2590988,
+      "distinct_input_addresses": 13,
+      "inputs": 13,
+      "outputs": [
+        [
+          [
+            "Xya6xXcH1ovznUoQrQnVwN6BGGLeaPoykE"
+          ],
+          "702.07797365"
+        ]
+      ],
+      "time_utc": "2026-12-18 21:39:05",
+      "txid": "5cb54419af1243e7e6b6927042abdecbe1aad4e7ea7cb463af6e752afe3ee1af"
+    }
+  ],
+  "to_stuffer_sat": 1500000000
+}

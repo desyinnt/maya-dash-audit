@@ -1,0 +1,51 @@
+{
+  "duplicates": {
+    "AACCBA1D3A6F23A524135004447C8E55CCC64988369123D2DA8978B67786F745": [
+      {
+        "block": 2590848,
+        "pays": [
+          [
+            "XqnEDWLuCvJkUkgXdKq7neCF2dBLErXMJv",
+            16223068897
+          ]
+        ],
+        "time_utc": "2026-12-18 15:48:49",
+        "txid": "a8e0f3fb0be57d3ed19204cae96c0aab46655de1211e0d4d4cfa62f7a1021001",
+        "vault": "shjsm28zt8"
+      },
+      {
+        "block": 2590848,
+        "pays": [
+          [
+            "XqnEDWLuCvJkUkgXdKq7neCF2dBLErXMJv",
+            16223068897
+          ]
+        ],
+        "time_utc": "2026-12-18 15:48:49",
+        "txid": "6ab3071d85f46fec68d9cfb6514c92b7cf0ec3517be1d1e421dbd301f1db2aa3",
+        "vault": "rgju0n3tcm"
+      },
+      {
+        "block": 2590848,
+        "pays": [
+          [
+            "XqnEDWLuCvJkUkgXdKq7neCF2dBLErXMJv",
+            16223068897
+          ]
+        ],
+        "time_utc": "2026-12-18 15:48:49",
+        "txid": "6654d37fcca0e9309c7adf359bdfa584092abe1bec3bc69e936e24571c638efd",
+        "vault": "gw7sks62ev"
+      }
+    ]
+  },
+  "exploiter": {
+    "deposited_sat": 84635414925,
+    "deposits": 27,
+    "excess_sat": 32446054211,
+    "refunded_sat": 117081469136,
+    "refunds": 29
+  },
+  "orders_paid": 230,
+  "vault_tx_count": 712
+}
