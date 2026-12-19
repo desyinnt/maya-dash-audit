@@ -9,7 +9,7 @@
 | Data snapshot | 2026-12-19 06:08 UTC |
 | Times | **UTC** throughout (Vietnam time = UTC+7) |
 
-Every figure here can be reproduced with the read-only scripts in [`scripts/`](scripts/). Their output is in [`evidence/`](evidence/). See [Appendix B](#appendix-b-reproducing-the-evidence).
+Every figure and code excerpt here can be reproduced with the read-only scripts in [`scripts/`](scripts/). Their output is in [`evidence/`](evidence/). See [Appendix B](#appendix-b-reproducing-the-evidence).
 
 ---
 
@@ -31,6 +31,7 @@ Every figure here can be reproduced with the read-only scripts in [`scripts/`](s
 14. [Limitations](#14-limitations)
 - [Appendix A: Address and transaction index](#appendix-a-address-and-transaction-index)
 - [Appendix B: Reproducing the evidence](#appendix-b-reproducing-the-evidence)
+- [Appendix C: Source code excerpts](#appendix-c-source-code-excerpts)
 
 ---
 
@@ -67,6 +68,8 @@ References are to `mainnet` @ `3e272e957`.
 4. `OutHash` is set only by `CommonOutboundTxHandler.handleV135` (`x/mayachain/handler_common_outbound.go:383`), when an observed payment matches the item, **including the vault that sent it** (`:474`).
 5. A payment that matches no item is treated as theft (`:615`): a `missing tx out` security event, a slash of the vault's bond providers, and, above `PauseOnSlashThreshold`, an automatic chain halt (`manager_slasher_current.go:1230-1246`).
 6. `MAXOUTBOUNDATTEMPTS` is 0 on mainnet (`constants_v1.go:35`), so an unmatched item is reassigned without limit.
+
+[Appendix C](#appendix-c-source-code-excerpts) quotes the code for each of these steps.
 
 Each vault signs a DASH payout with its own UTXOs. Copies from different vaults spend different inputs, so the Dash network sees no conflict between them. All of them can confirm.
 
@@ -164,7 +167,7 @@ On MAYAChain's side, the two extra refunds were charged to the DASH pool by the 
 Two conditions combined:
 
 1. **The refund was not observed within 300 blocks.** MAYAChain's fix MR (!934) attributes this to block stuffing keeping the refund unconfirmed. It also lists late broadcasts (no RPC timeouts on BTC and DASH) as a path to the same state. Why MAYAChain's mempool-stage observation, introduced in 2020 for exactly this case, did not close the item was not determined here.
-2. **Reassignment to a different vault while the first signed copy was still valid.** The first copy was neither double-spent by its own vault nor fee-bumped. Once reassigned, it could no longer match (`handler_common_outbound.go:474`), so it was treated as theft.
+2. **Reassignment to a different vault while the first signed copy was still valid.** The first copy was neither double-spent by its own vault nor fee-bumped. Once reassigned, it could no longer match (`handler_common_outbound.go:452` and `:474`, [Appendix C.6](#c6-a-late-copy-from-the-old-vault-can-match-nothing)), so it was treated as theft.
 
 The slash did not prevent the duplicate. It moved the loss onto honest bond providers and halted the chain.
 
@@ -320,5 +323,160 @@ Requirements: Python 3.8 or later, standard library only, and internet access.
 | `04_dash_block_stuffing.py` | Block sizes, stuffing-address attribution and cost, fee rates |
 | `05_dash_fund_flows.py` | Reconciliation of the exploiting address and its exit |
 | `06_repo_timeline.py` | The public issue and merge request timeline |
+| `07_source_excerpts.py` | The MAYAChain source lines quoted in Appendix C, fetched at the reviewed commit |
 
 Responses are cached in `cache/`; set `AUDIT_NO_CACHE=1` to refetch. Live state (status, balances, price) is always refetched, so the price will differ from this report on a later run.
+
+---
+
+## Appendix C: Source code excerpts
+
+Quoted from `gitlab.com/mayachain/mayanode`, branch `mainnet`, commit [`3e272e957`](https://gitlab.com/mayachain/mayanode/-/tree/3e272e957ce656133bf38946affdfa8ec2ff84d0) (v1.135.5). Indentation is reduced; the code is otherwise unchanged, and `// …` marks omitted lines. `scripts/07_source_excerpts.py` downloads the files at this commit and prints the same line ranges with line numbers (`evidence/source_excerpts.txt`).
+
+The excerpts follow the path the DASH refund took.
+
+### C.1 The two constants
+
+[`constants/constants_v1.go:29`](https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/constants/constants_v1.go#L29), [`:35`](https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/constants/constants_v1.go#L35)
+
+```go
+SigningTransactionPeriod:           300,              // how many blocks before a request to sign a tx by yggdrasil pool, is counted as delinquent.
+// …
+MaxOutboundAttempts:                0,                // maximum retries to reschedule a transaction
+```
+
+300 blocks at 5 s is about 25 minutes. The comment still describes the Yggdrasil era (see [section 10](#10-why-it-was-never-fixed)). With `MaxOutboundAttempts` at 0 there is no limit on reassignments.
+
+### C.2 LackSigning looks at the outbounds scheduled 300 blocks ago, every block
+
+[`x/mayachain/manager_slasher_current.go:300-313`](https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/manager_slasher_current.go#L300-313)
+
+```go
+func (s *SlasherVCUR) LackSigning(ctx cosmos.Context, mgr Manager) error {
+	signingTransPeriod := mgr.Keeper().GetConfigInt64(ctx, constants.SigningTransactionPeriod)
+	if ctx.BlockHeight() < signingTransPeriod {
+		return nil
+	}
+	target := ctx.BlockHeight() - signingTransPeriod
+	from := target
+	last, found := s.keeper.GetLackSigningHeight(ctx)
+	if found && last+1 < target {
+		from = last + 1
+	}
+	var resultErr error
+	for height := from; height <= target; height++ {
+		if err := s.lackSigningAtHeight(ctx, mgr, height, signingTransPeriod); err != nil {
+```
+
+The refund was queued for height 19771273. At height 19771573, 300 blocks later, this loop reached it.
+
+### C.3 Not yet observed means "needs a new vault"
+
+[`:348`](https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/manager_slasher_current.go#L348), [`:570`](https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/manager_slasher_current.go#L570), [`:1579-1583`](https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/manager_slasher_current.go#L1579-1583)
+
+```go
+if tx.OutHash.IsEmpty() {
+	// …
+	if !frozen && s.needsNewVault(ctx, mgr, vault, signingTransPeriod, voter.FinalisedHeight, tx) {
+// …
+func (s *SlasherVCUR) needsNewVault(ctx cosmos.Context, mgr Manager, vault Vault, signingTransPeriod, startHeight int64, tx TxOutItem) bool {
+	outhashes := mgr.Keeper().GetObservedLink(ctx, tx.InHash)
+	if len(outhashes) == 0 {
+		return true
+	}
+```
+
+The only test is whether any outbound has been observed for this inbound. A transaction that is signed and waiting in a stuffed mempool has not been observed, so it counts the same as one that was never signed.
+
+### C.4 The new vault is deliberately a different one
+
+[`:635-642`](https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/manager_slasher_current.go#L635-642)
+
+```go
+rep := int(age / signingTransPeriod)
+if vault.PubKey.Equals(available[rep%len(available)].PubKey) {
+	// looks like the new vault is going to be the same as the
+	// old vault, increment rep to ensure a differ asgard is
+	// chosen (if there is more than one option)
+	rep++
+}
+vault = available[rep%len(available)]
+```
+
+This is how the refund went from `…shjsm28zt8` to `…gw7sks62ev` and then to `…rgju0n3tcm`. Each new vault signs with its own UTXOs, so its copy does not conflict with the earlier ones on the Dash chain.
+
+### C.5 The item is re-queued, and the old one is only marked
+
+[`:665-667`](https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/manager_slasher_current.go#L665-667), [`:712`](https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/manager_slasher_current.go#L712), [`:721-725`](https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/manager_slasher_current.go#L721-725)
+
+```go
+// Save the tx to as a new tx, select Asgard to send it this time.
+tx.VaultPubKey = vault.PubKey
+tx.VaultPubKeyEddsa = vault.PubKeyEddsa
+// …
+err = mgr.TxOutStore().UnSafeAddTxOutItem(ctx, mgr, tx, rescheduleHeight)
+// …
+// because the txout item has been rescheduled, thus mark the replaced tx out item as already send out, even it is not
+// in this way bifrost will not send it out again cause node to be slashed.
+// OUTHASH ONE-SHOT INVARIANT: this non-empty sentinel is what the gate above
+// (tx.OutHash.IsEmpty) checks so the rescheduled item is not processed again.
+txs.TxArray[i].OutHash = common.BlankTxID
+```
+
+The comment states the intent: mark the old item "as already send out, even it is not", so that bifrost does not send it again. That stops a *future* signing of the old item. It does nothing about a copy the old vault has *already* signed and broadcast, which is what confirmed in this incident.
+
+### C.6 A late copy from the old vault can match nothing
+
+[`x/mayachain/handler_common_outbound.go:452-454`](https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/handler_common_outbound.go#L452-454), [`:474-477`](https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/handler_common_outbound.go#L474-477)
+
+```go
+if !txOutItem.InHash.Equals(inTxID) || !txOutItem.OutHash.IsEmpty() {
+	continue
+}
+// …
+if !tx.ObservedPubKey.Equals(txOutItem.VaultPubKey) && !tx.ObservedPubKey.Equals(txOutItem.VaultPubKeyEddsa) {
+	ctx.Logger().Info("tx out match mismatch", "field", "vault_pubkey", "expected", txOutItem.VaultPubKey, "observed", tx.ObservedPubKey, "inbound txid", inTxID, "outbound txid", tx.Tx.ID)
+	continue
+}
+```
+
+When the three refunds were observed at height 19771928, the copy from `…shjsm28zt8` (`a8e0f3fb…`) found its own original item already carrying `BlankTxID` (first check) and the live item assigned to `…rgju0n3tcm` (second check). The copy from `…gw7sks62ev` (`6654d37f…`) failed the same way. Only the copy from `…rgju0n3tcm` (`6ab3071d…`) matched.
+
+### C.7 No match is treated as theft
+
+[`:615-627`](https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/handler_common_outbound.go#L615-627)
+
+```go
+if shouldSlash {
+	ctx.Logger().Info("slash node account, no matched tx out item", "inbound txid", inTxID, "outbound tx", tx.Tx)
+
+	if len(tx.Tx.Coins) != 1 || !tx.Tx.Coins[0].Amount.Equal(types.NewUint(1)) || !tx.Tx.Coins[0].Asset.Equals(common.ETHAsset) {
+		msg := fmt.Sprintf("missing tx out in=%s", inTxID)
+		if err := h.mgr.EventMgr().EmitEvent(ctx, NewEventSecurity(tx.Tx, msg)); err != nil {
+			ctx.Logger().Error("fail to emit security event", "error", err)
+		}
+	}
+
+	if err := h.slashV133(ctx, tx); err != nil {
+		return nil, ErrInternal(err, "fail to slash account")
+	}
+```
+
+These are the two `security` events (`missing tx out in=AACCBA1D…`) and the two slashes recorded at height 19771928 ([section 3](#3-timeline)). The payments themselves had already been made; the slash only decides who absorbs them.
+
+### C.8 A large enough slash halts the chain
+
+[`x/mayachain/manager_slasher_current.go:1230-1245`](https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/manager_slasher_current.go#L1230-1245)
+
+```go
+pauseOnSlashThreshold := mgr.Keeper().GetConfigInt64(ctx, constants.PauseOnSlashThreshold)
+if pauseOnSlashThreshold > 0 && totalBaseToSlash.GTE(cosmos.NewUint(uint64(pauseOnSlashThreshold))) {
+	// set mimirs to pause the chain and ygg funding
+	s.keeper.SetMimir(ctx, mimirStopFundYggdrasil, ctx.BlockHeight())
+	// …
+	key := fmt.Sprintf("Halt%sChain", coin.Asset.GetChain())
+	s.keeper.SetMimir(ctx, key, ctx.BlockHeight())
+	lockNetworkHaltMimir(ctx, mgr, key)
+```
+
+This produced the `STOPFUNDYGGDRASIL` and `HALTDASHCHAIN` = 19771928 mimir events at the same height.

@@ -202,3 +202,127 @@ sent to the stuffing address: 15.00000000 DASH
   2026-12-19  mayachain/mayanode   !935   opened             Bitol            [v1.135.6] fix: keep outbounds on their vault, canonical destinations, signer re
   wrote evidence/repo_timeline.csv (11 rows)
 
+
+# 07 run separately at 2026-12-19 06:54:18 UTC, after Appendix C was added
+==============================================================================
+07  MAYAChain source excerpts at mayachain/mayanode@3e272e957
+==============================================================================
+--- C.1 constants: constants/constants_v1.go:29
+    https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/constants/constants_v1.go#L29
+   29  			SigningTransactionPeriod:           300,              // how many blocks before a request to sign a tx by yggdrasil pool, is counted as delinquent.
+
+--- C.1 constants: constants/constants_v1.go:35
+    https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/constants/constants_v1.go#L35
+   35  			MaxOutboundAttempts:                0,                // maximum retries to reschedule a transaction
+
+--- C.2 LackSigning runs every block: x/mayachain/manager_slasher_current.go:300-313
+    https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/manager_slasher_current.go#L300-313
+  300  func (s *SlasherVCUR) LackSigning(ctx cosmos.Context, mgr Manager) error {
+  301  	signingTransPeriod := mgr.Keeper().GetConfigInt64(ctx, constants.SigningTransactionPeriod)
+  302  	if ctx.BlockHeight() < signingTransPeriod {
+  303  		return nil
+  304  	}
+  305  	target := ctx.BlockHeight() - signingTransPeriod
+  306  	from := target
+  307  	last, found := s.keeper.GetLackSigningHeight(ctx)
+  308  	if found && last+1 < target {
+  309  		from = last + 1
+  310  	}
+  311  	var resultErr error
+  312  	for height := from; height <= target; height++ {
+  313  		if err := s.lackSigningAtHeight(ctx, mgr, height, signingTransPeriod); err != nil {
+
+--- C.3 only items with an empty OutHash: x/mayachain/manager_slasher_current.go:348
+    https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/manager_slasher_current.go#L348
+  348  		if tx.OutHash.IsEmpty() {
+
+--- C.3 a new vault is needed when no outbound is linked: x/mayachain/manager_slasher_current.go:570
+    https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/manager_slasher_current.go#L570
+  570  			if !frozen && s.needsNewVault(ctx, mgr, vault, signingTransPeriod, voter.FinalisedHeight, tx) {
+
+--- C.3 needsNewVault: x/mayachain/manager_slasher_current.go:1579-1583
+    https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/manager_slasher_current.go#L1579-1583
+ 1579  func (s *SlasherVCUR) needsNewVault(ctx cosmos.Context, mgr Manager, vault Vault, signingTransPeriod, startHeight int64, tx TxOutItem) bool {
+ 1580  	outhashes := mgr.Keeper().GetObservedLink(ctx, tx.InHash)
+ 1581  	if len(outhashes) == 0 {
+ 1582  		return true
+ 1583  	}
+
+--- C.4 a different vault is chosen: x/mayachain/manager_slasher_current.go:635-642
+    https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/manager_slasher_current.go#L635-642
+  635  					rep := int(age / signingTransPeriod)
+  636  					if vault.PubKey.Equals(available[rep%len(available)].PubKey) {
+  637  						// looks like the new vault is going to be the same as the
+  638  						// old vault, increment rep to ensure a differ asgard is
+  639  						// chosen (if there is more than one option)
+  640  						rep++
+  641  					}
+  642  					vault = available[rep%len(available)]
+
+--- C.5 the item is re-queued on the new vault: x/mayachain/manager_slasher_current.go:665-667
+    https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/manager_slasher_current.go#L665-667
+  665  				// Save the tx to as a new tx, select Asgard to send it this time.
+  666  				tx.VaultPubKey = vault.PubKey
+  667  				tx.VaultPubKeyEddsa = vault.PubKeyEddsa
+
+--- C.5 the item is re-queued on the new vault: x/mayachain/manager_slasher_current.go:712
+    https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/manager_slasher_current.go#L712
+  712  			err = mgr.TxOutStore().UnSafeAddTxOutItem(ctx, mgr, tx, rescheduleHeight)
+
+--- C.5 the old item is marked as sent: x/mayachain/manager_slasher_current.go:721-725
+    https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/manager_slasher_current.go#L721-725
+  721  			// because the txout item has been rescheduled, thus mark the replaced tx out item as already send out, even it is not
+  722  			// in this way bifrost will not send it out again cause node to be slashed.
+  723  			// OUTHASH ONE-SHOT INVARIANT: this non-empty sentinel is what the gate above
+  724  			// (tx.OutHash.IsEmpty) checks so the rescheduled item is not processed again.
+  725  			txs.TxArray[i].OutHash = common.BlankTxID
+
+--- C.6 matching skips items already marked: x/mayachain/handler_common_outbound.go:452-454
+    https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/handler_common_outbound.go#L452-454
+  452  			if !txOutItem.InHash.Equals(inTxID) || !txOutItem.OutHash.IsEmpty() {
+  453  				continue
+  454  			}
+
+--- C.6 matching requires the assigned vault: x/mayachain/handler_common_outbound.go:474-477
+    https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/handler_common_outbound.go#L474-477
+  474  			if !tx.ObservedPubKey.Equals(txOutItem.VaultPubKey) && !tx.ObservedPubKey.Equals(txOutItem.VaultPubKeyEddsa) {
+  475  				ctx.Logger().Info("tx out match mismatch", "field", "vault_pubkey", "expected", txOutItem.VaultPubKey, "observed", tx.ObservedPubKey, "inbound txid", inTxID, "outbound txid", tx.Tx.ID)
+  476  				continue
+  477  			}
+
+--- C.7 no match: security event and slash: x/mayachain/handler_common_outbound.go:615-627
+    https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/handler_common_outbound.go#L615-627
+  615  	if shouldSlash {
+  616  		ctx.Logger().Info("slash node account, no matched tx out item", "inbound txid", inTxID, "outbound tx", tx.Tx)
+  617  
+  618  		if len(tx.Tx.Coins) != 1 || !tx.Tx.Coins[0].Amount.Equal(types.NewUint(1)) || !tx.Tx.Coins[0].Asset.Equals(common.ETHAsset) {
+  619  			msg := fmt.Sprintf("missing tx out in=%s", inTxID)
+  620  			if err := h.mgr.EventMgr().EmitEvent(ctx, NewEventSecurity(tx.Tx, msg)); err != nil {
+  621  				ctx.Logger().Error("fail to emit security event", "error", err)
+  622  			}
+  623  		}
+  624  
+  625  		if err := h.slashV133(ctx, tx); err != nil {
+  626  			return nil, ErrInternal(err, "fail to slash account")
+  627  		}
+
+--- C.8 slash above threshold halts the chain: x/mayachain/manager_slasher_current.go:1230-1245
+    https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/x/mayachain/manager_slasher_current.go#L1230-1245
+ 1230  		pauseOnSlashThreshold := mgr.Keeper().GetConfigInt64(ctx, constants.PauseOnSlashThreshold)
+ 1231  		if pauseOnSlashThreshold > 0 && totalBaseToSlash.GTE(cosmos.NewUint(uint64(pauseOnSlashThreshold))) {
+ 1232  			// set mimirs to pause the chain and ygg funding
+ 1233  			s.keeper.SetMimir(ctx, mimirStopFundYggdrasil, ctx.BlockHeight())
+ 1234  			mimirEvent := NewEventSetMimir(strings.ToUpper(mimirStopFundYggdrasil), strconv.FormatInt(ctx.BlockHeight(), 10))
+ 1235  			if err := mgr.EventMgr().EmitEvent(ctx, mimirEvent); err != nil {
+ 1236  				ctx.Logger().Error("fail to emit set_mimir event", "error", err)
+ 1237  			}
+ 1238  
+ 1239  			key := fmt.Sprintf("Halt%sChain", coin.Asset.GetChain())
+ 1240  			s.keeper.SetMimir(ctx, key, ctx.BlockHeight())
+ 1241  			lockNetworkHaltMimir(ctx, mgr, key)
+ 1242  			mimirEvent = NewEventSetMimir(strings.ToUpper(key), strconv.FormatInt(ctx.BlockHeight(), 10))
+ 1243  			if err := mgr.EventMgr().EmitEvent(ctx, mimirEvent); err != nil {
+ 1244  				ctx.Logger().Error("fail to emit set_mimir event", "error", err)
+ 1245  			}
+
+  wrote evidence/source_excerpts.txt

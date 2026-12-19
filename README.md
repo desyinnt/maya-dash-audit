@@ -10,7 +10,7 @@ Independent analysis of a DASH refund that MAYAChain paid three times on 18 Dece
 | Actor's net | ≈ +310.15 DASH (≈ $9,090 at $29.30) |
 | Root cause | Reassignment to a different vault while the first vault's signed copy stays valid. THORChain documented this publicly in 2020 |
 
-- **[REPORT.md](REPORT.md)**: the full report (timeline, the three payments, block-stuffing attribution and cost, fund flow, root cause, history since 2020, fix status, recommendations).
+- **[REPORT.md](REPORT.md)**: the full report (timeline, the three payments, block-stuffing attribution and cost, fund flow, root cause, history since 2020, fix status, recommendations), with the relevant MAYAChain source code quoted in Appendix C.
 - **[evidence/](evidence/)**: CSV and JSON output of the scripts, plus `run.log`.
 - **[scripts/](scripts/)**: the scripts.
 
